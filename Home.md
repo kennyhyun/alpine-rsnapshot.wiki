@@ -1,22 +1,20 @@
-# Example Config
+# Config Example
 
-## Using docker-compose.yml
-
-### Backup Levels and intervals
+## Backup Levels and intervals
 
 Set by `retain <level> <number of backups>`
 
 Default: Backs up hourly, daily, weekly, monthly
 
-### Target snapshot directory
+## Target snapshot directory
 
 Set by `snapshot_root`
 
 Default: `backups`
 
-### Backup items
+## Backup source locations
 
-#### localhost
+### localhost
 
 You can add host directories by `volumes` in the docker-compose file
 
@@ -24,13 +22,15 @@ Set by `backup <location> localhost/`
 
 You will find backups in `backups/hourly.0/localhost/`
 
-#### remote host via ssh
+### remote host via ssh
 
 Set by `backup <user>@<host>:<location> <host>/`
 
 You will find backups in `backups/hourly.0/<host>/`
 
-### Backing up
+# Backing up
+
+## Using docker-compose.yml
 
 `docker-compose up` runs `rsnapshot hourly`
 
