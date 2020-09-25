@@ -6,11 +6,22 @@ Set by `retain <level> <number of backups>`
 
 Default: Backs up hourly, daily, weekly, monthly
 
+```
+retain  hourly  24
+retain  daily 7
+retain  weekly  4
+retain  monthly 12
+```
+
 ## Target snapshot directory
 
 Set by `snapshot_root`
 
-Default: `backups`
+Default: bound to `backups` in docker-compose
+
+```
+snapshot_root /var/rsnapshot/
+```
 
 ## Backup source locations
 
