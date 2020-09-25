@@ -75,8 +75,10 @@ docker run\
 
 You can run as a cron job
 
+```
 run.sh hourly
 run.sh daily
+```
 
 # See also
 
