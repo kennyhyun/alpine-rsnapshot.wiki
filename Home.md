@@ -37,7 +37,7 @@ You will find backups in `backups/hourly.0/<host>/`
 `RSNAPSHOT_LEVEL=daily docker-compose up` will run `rsnapshot daily`
 
 
-## Example Config (using docker)
+## Using docker
 
 
 - Copy rsnapshot.conf from build/rsnapshot.conf
