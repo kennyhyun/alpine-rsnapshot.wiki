@@ -43,9 +43,10 @@ You will find backups in `backups/hourly.0/<host>/`
 
 ## Using docker-compose.yml
 
-`docker-compose up` runs `rsnapshot hourly`
-
-`RSNAPSHOT_LEVEL=daily docker-compose up` will run `rsnapshot daily`
+- After cloning this repo, run `init.sh`
+- edit rsnapshot.conf 
+- `docker-compose up` runs `rsnapshot hourly`
+- `RSNAPSHOT_LEVEL=daily docker-compose up` will run `rsnapshot daily`
 
 ** `RSNAPSHOT_LEVEL` is not implemented yet
 
