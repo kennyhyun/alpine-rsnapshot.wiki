@@ -47,6 +47,7 @@ You will find backups in `backups/hourly.0/<host>/`
 
 `RSNAPSHOT_LEVEL=daily docker-compose up` will run `rsnapshot daily`
 
+** `RSNAPSHOT_LEVEL` is not implemented yet
 
 ## Using docker
 
@@ -73,3 +74,6 @@ docker run\
   rsnapshot daily
 ```
 
+# See also
+
+http://rsnapshot.org/rsnapshot/docs/docbook/rest.html
