@@ -1,4 +1,4 @@
-# Example Configs (using docker-compose.yml)
+# Example Config (using docker-compose.yml)
 
 ## Backup Levels and intervals
 
