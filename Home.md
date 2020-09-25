@@ -63,16 +63,21 @@ backup user@192.168.0.100:/etc/ remote-server/
 - run docker by
 ```
 docker run\
+  --name rsnapshot\
+  --rm\
   -v /etc/passwd:/etc/passwd:ro\
   -v /etc/group:/etc/group:ro\
-  -v ./.ssh/id_rsa:$HOME/.ssh/id_rsa:ro\
-  -v ./rsnapshot.conf:/etc/rsnapshot.conf:ro\
-  -v ./backups:/var/snapshot
+  -v $HOME/.ssh/id_rsa:$HOME/.ssh/id_rsa:ro\
+  -v ./backups:/var/rsnapshot\
   -u $UID:$GID\
-  -w $HOME
-  kennyhyun/alpine-rsnapshot
+  -w $HOME\
+  -e "BACKUP_DIRECTORIES=       kennyhyun@192.168.0.100:/etc/cron.d server/
+        kennyhyun@192.168.0.100:/etc/fonts  server/"\
+  kennyhyun/alpine-rsnapshot\
   rsnapshot daily
 ```
+
+
 
 # See also
 
