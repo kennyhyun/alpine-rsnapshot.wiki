@@ -39,15 +39,12 @@ You will find backups in `backups/hourly.0/<host>/`
 
 
 - Copy rsnapshot.conf from build/rsnapshot.conf
-and add backup location
-  - `backup remote-server:/etc/ remote-server/`
+and add backup location like
+```
+backup user@192.168.0.100:/etc/ remote-server/
+```
+
 - Create a rsa key as `.ssh/id_rsa` and register the public key to the remote server
-- Create setup file as `.ssh/config`
-```
-Host remote-server
-  User user
-  HostName 192.168.0.100
-```
 
 - run docker by
 ```
@@ -55,7 +52,6 @@ docker run\
   -v /etc/passwd:/etc/passwd:ro\
   -v /etc/group:/etc/group:ro\
   -v ./.ssh/id_rsa:$HOME/.ssh/id_rsa:ro\
-  -v ./.ssh/config:$HOME/.ssh/config:ro\
   -v ./rsnapshot.conf:/etc/rsnapshot.conf:ro\
   -v ./backups:/var/snapshot
   -u $UID:$GID\
