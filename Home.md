@@ -51,17 +51,13 @@ You will find backups in `backups/hourly.0/<host>/`
 
 ## Using docker
 
+Save the following into a file and run periodically
 
-- Copy rsnapshot.conf from build/rsnapshot.conf
-and add backup location like
-```
-backup user@192.168.0.100:/etc/ remote-server/
-```
+`run.sh`
 
-- Create a rsa key as `.ssh/id_rsa` and register the public key to the remote server
+```sh
+#!/bin/bash
 
-- run docker by
-```
 docker run\
   --name rsnapshot\
   --rm\
@@ -74,10 +70,13 @@ docker run\
   -e "BACKUP_DIRECTORIES=       kennyhyun@192.168.0.100:/etc/cron.d server/
         kennyhyun@192.168.0.100:/etc/fonts  server/"\
   kennyhyun/alpine-rsnapshot\
-  rsnapshot daily
+  rsnapshot $1
 ```
 
+You can run as a cron job
 
+run.sh hourly
+run.sh daily
 
 # See also
 
