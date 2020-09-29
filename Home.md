@@ -62,12 +62,9 @@ Save the following into a file and run periodically
 docker run\
   --name rsnapshot\
   --rm\
-  -v /etc/passwd:/etc/passwd:ro\
-  -v /etc/group:/etc/group:ro\
+  --privileged\
   -v $HOME/.ssh/id_rsa:$HOME/.ssh/id_rsa:ro\
   -v ./backups:/var/rsnapshot\
-  -u $UID:$GID\
-  -w $HOME\
   -e "BACKUP_DIRECTORIES=       kennyhyun@192.168.0.100:/etc/cron.d server/
         kennyhyun@192.168.0.100:/etc/fonts  server/"\
   kennyhyun/alpine-rsnapshot\
